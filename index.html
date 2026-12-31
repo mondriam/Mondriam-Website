@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script data-source>if(location.protocol==='file:')location.replace('./dist/index.html')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mondriam — Arquitectura, visualización 3D y tecnología</title>
+  <meta name="description" content="Estudio de arquitectura y tecnología en San José, Costa Rica. Diseño arquitectónico, renders, animación, experiencias 3D interactivas, desarrollo web e inteligencia artificial.">
+  <meta name="theme-color" content="#111716">
+  <meta property="og:title" content="Mondriam — Arquitectura que se vive">
+  <meta property="og:description" content="Diseño y experiencias digitales para proyectos inmobiliarios desde Costa Rica.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./niebla.webp">
+  <link rel="icon" type="image/png" href="/src/assets/mondriam-m.png">
+  <link rel="apple-touch-icon" href="/src/assets/mondriam.png">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7a1 1 0 0 1 1.5-.87l13 7.3a1 1 0 0 1 0 1.74l-13 7.3A1 1 0 0 1 6 19.3z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header id="topbar">
+    <a class="brand" href="#inicio"><img src="/src/assets/mondriam-m.png" width="804" height="620" alt="">Mondriam</a>
+    <nav id="nav">
+      <a href="#proyectos" data-en="Projects">Proyectos</a>
+      <a href="#interactividad" data-en="Interactive">Interactividad</a>
+      <a href="#servicios" data-en="Services">Servicios</a>
+      <a href="#estudio" data-en="Studio">Estudio</a>
+    </nav>
+    <div class="actions">
+      <button id="lang" aria-label="Switch to English">ES <span>/</span> <b>EN</b></button>
+      <a class="pill" href="#contacto"><span data-en="Let’s talk">Hablemos</span> <svg><use href="#upRight"/></svg></a>
+      <button id="hamburger" aria-expanded="false" aria-controls="nav" aria-label="Menú"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <div class="entry" id="inicio">
+    <section class="hero">
+      <div class="panorama">
+        <img class="scene" src="./niebla.webp" srcset="./niebla-sm.webp 960w, ./niebla.webp 2200w" sizes="(orientation:portrait) 170svh, 100vw" fetchpriority="high" alt="Vivienda de formas curvas entre los árboles">
+      </div>
+      <div class="architect" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="kicker"><i></i><span data-en="Design &nbsp; / &nbsp; Visualization &nbsp; / &nbsp; Technology">Diseño &nbsp; / &nbsp; Visualización &nbsp; / &nbsp; Tecnología</span></div>
+        <h1><span data-en="Architecture">Arquitectura</span><br><span data-en="that feels ">que se </span><em data-en="alive">vive</em><span class="accent">.</span></h1>
+        <button class="reel">
+          <span class="round"><svg><use href="#play"/></svg></span>
+          <span data-en="Play showreel">Ver showreel</span>
+          <small>00:28</small>
+        </button>
+      </div>
+      <button class="spot">
+        <span><svg><use href="#plus"/></svg></span><b>Casa Niebla</b>
+      </button>
+      <div class="hero-base">
+        <a class="explore" href="#proyectos"><i class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i></i><span data-en="Explore">Explorar</span><svg><use href="#arrow"/></svg></a>
+        <div class="slider">
+          <div class="measure"><span id="current">01</span><i></i><span>04</span></div>
+          <button class="round prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="draft" hidden>
+        <div class="kicker"><i></i><span data-en="Concept model">Modelo conceptual</span></div>
+        <h2>Casa Niebla</h2>
+        <div class="draft-tools">
+          <button class="round spin" aria-label="Girar modelo"><svg viewBox="0 0 24 24"><path d="M9 5.5C4.5 6 1.5 8.2 1.5 11s4 5.8 10.5 5.8 10.5-2.9 10.5-5.8c0-2.5-2.8-4.8-7-5.5M7 13l4 4-4 3"/></svg></button>
+          <span data-en="Drag to rotate">Arrastra para girar</span>
+          <a href="#proyectos"><span data-en="View projects">Ver proyectos</span><svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <div id="modelo"></div>
+    </div>
+    <section class="paper section-pad" id="proyectos">
+      <div class="kicker"><i></i><span data-en="Portfolio">Portafolio</span></div>
+      <div class="section-head">
+        <h2 data-en="Selected work">Proyectos selectos</h2>
+        <div class="filter">
+          <button aria-pressed="true" data-en="Projects">Proyectos</button>
+          <button aria-pressed="false" data-en="Concepts">Conceptos</button>
+        </div>
+      </div>
+      <div class="gallery"></div>
+    </section>
+    <section id="laboratorio">
+      <div class="lab">
+        <div class="lab-copy">
+          <div class="kicker"><i></i><span data-en="Interactive model">Maqueta interactiva</span></div>
+          <h2><span data-en="Explore">Explora</span><br><span data-en="every floor">cada nivel</span><span class="accent">.</span></h2>
+          <p class="demo-hint" data-en="Scroll to separate the floors. Drag the tower to see it from another angle.">Desplázate para separar las plantas. Arrastra la torre para verla desde otro ángulo.</p>
+          <div class="filter" id="mode">
+            <button aria-pressed="true" data-en="Model">Volumen</button>
+            <button aria-pressed="false" data-en="Structure">Estructura</button>
+          </div>
+          <label class="floor-control">
+            <span data-en="Section">Corte</span>
+            <input type="range" id="slice" min="1" max="14" value="14">
+            <output for="slice"></output>
+          </label>
+        </div>
+        <div class="viewer" tabindex="0" role="group" aria-label="Maqueta 3D"></div>
+        <div class="lab-base"><span>MONDRIAM &nbsp; / &nbsp; 3D LAB</span><span id="degrees">000°</span></div>
+      </div>
+    </section>
+    <section id="interactividad" class="section-pad" aria-labelledby="interactive-title">
+      <div class="kicker"><i></i><span data-en="Digital portfolio">Portafolio digital</span></div>
+      <h2 id="interactive-title" data-en="Interactive experiences">Interactividad</h2>
+      <div class="digital-tabs" role="group" aria-labelledby="interactive-title"></div>
+      <div class="digital-grid">
+        <a class="digital-preview" target="_blank" rel="noopener">
+          <span class="digital-action"></span>
+        </a>
+        <div>
+          <p class="digital-copy" aria-live="polite"></p>
+          <div class="digital-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="paper section-pad">
+      <div class="kicker"><i></i><span data-en="Capabilities">Capacidades</span></div>
+      <h2 data-en="Our services">Servicios</h2>
+      <div class="services-content">
+        <div class="service-photo"><img loading="lazy" src="./plan-sm.webp" alt=""></div>
+        <div class="services-list"></div>
+      </div>
+    </section>
+    <div id="estudio">
+    <section id="luz" aria-labelledby="light-title">
+      <div class="sunset">
+        <div class="light-view">
+          <img class="afternoon" loading="lazy" src="./estudio.webp" alt="Casa de dos plantas con ventanales y terraza frente a la piscina">
+          <img class="evening" loading="lazy" src="./estudio-noche.webp" alt="">
+          <canvas class="glints" aria-hidden="true"></canvas>
+        </div>
+        <div class="light-bar">
+          <div class="kicker"><i></i><span data-en="Lighting study">Estudio de luz</span></div>
+          <button class="compare" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6"/></svg>
+            <span data-en="Compare">Comparar</span>
+          </button>
+        </div>
+        <div class="light-console">
+          <div class="light-heading">
+            <h2 id="light-title"><span data-en="Light changes">La luz cambia</span><br><span data-en="everything">todo</span><span class="accent">.</span></h2>
+            <div class="light-clock">
+              <div class="phase"></div>
+              <output for="light-time" aria-live="off">16:00</output>
+            </div>
+          </div>
+          <div class="light-transport">
+            <button class="round light-run" aria-label="Reproducir transición"><svg><use href="#play"/></svg></button>
+            <div class="hours">
+              <div class="graduations" aria-hidden="true"></div>
+              <input id="light-time" type="range" aria-label="Hora del día" min="960" max="1200" value="960" step="1">
+              <div class="presets">
+                <button value="960">16:00</button><button value="1020">17:00</button><button value="1080">18:00</button><button value="1140">19:00</button><button value="1200">20:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="split" hidden>
+          <div class="divide" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></div>
+          <input aria-label="Comparar tarde y noche" id="split-control" type="range" min="0" max="100" value="50">
+          <div class="split-labels"><span data-en="Afternoon">Tarde</span><span data-en="Night">Noche</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="paper">
+      <div class="story section-pad">
+        <div class="studio-brand">
+          <div class="kicker"><i></i><span data-en="The studio">El estudio</span></div>
+          <img src="/src/assets/mondriam.png" width="831" height="831" alt="Mondriam" loading="lazy">
+        </div>
+        <div>
+          <h2 data-en="We are Mondriam.">Somos Mondriam.</h2>
+          <p data-en="From San José, Costa Rica, our architects, artists and developers work together to design spaces and show people what it would feel like to live in them.">Desde San José, Costa Rica, arquitectos, artistas y desarrolladores trabajamos juntos para diseñar espacios y mostrar cómo se sentiría habitarlos.</p>
+          <p data-en="Our senior partners bring over five decades of architectural experience. For more than ten years, we have also built interactive experiences for real estate, tourism and infrastructure.">Nuestros socios de mayor trayectoria aportan más de cinco décadas de experiencia en arquitectura. Llevamos más de diez años creando experiencias interactivas para proyectos inmobiliarios, turísticos y de infraestructura.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="section-pad" id="contacto">
+    <div class="sculpture" aria-hidden="true"><img src="/src/assets/mondriam-m.png" width="804" height="620" loading="lazy" alt=""></div>
+    <div class="kicker"><i></i><span data-en="Contact">Contacto</span></div>
+    <a href="mailto:info@mondriam.com" class="talk"><span data-en="Let’s talk">Hablemos</span><svg><use href="#upRight"/></svg></a>
+    <div class="address">
+      <a href="mailto:info@mondriam.com">info@mondriam.com</a>
+      <button id="copy-mail" aria-label="Copiar correo"><svg><use href="#copy"/></svg></button>
+      <span id="status" role="status"></span>
+    </div>
+    <div class="bottom">
+      <span>© Mondriam 2026</span><span>San José, Costa Rica</span>
+      <a href="#inicio"><span data-en="Back to top">Volver arriba</span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="modal-title">
+    <button class="round close" aria-label="Cerrar" autofocus><svg><use href="#plus"/></svg></button>
+    <div class="detail"></div>
+  </dialog>
+</body>
+</html>
+

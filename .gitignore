@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.work/
+.env*
+*.log
+.DS_Store
+Thumbs.db
+/Fondos/
+/Render conceptuales/
+/Render proyectos reales/
+/Videos/
+/videos-locales/
+/Sitio Web Mondriam.txt
+*.zip
+/tests/
+/Abrir Mondriam.html
+/Mondriam-*.mp4
